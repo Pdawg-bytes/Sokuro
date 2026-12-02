@@ -216,9 +216,10 @@ new ConsoleSink(Stream output, useColor: false, capacityBytes: 1 << 20)
 ```csharp
 new FileSink("logs/app.log", maxFileBytes: 16 * 1024 * 1024, retainedFiles: 3,
              flushInterval: TimeSpan.FromSeconds(1), capacityBytes: 1 << 20)
+new FileSink("logs/app.log", append: false)
 ```
 
-`FileSink` appends UTF-8 lines to a file on its own worker thread. It creates the containing directory if it doesn't exist.
+`FileSink` writes UTF-8 lines to a file on its own worker thread. It creates the containing directory if it doesn't exist. By default it appends to an existing file, so set `append: false` to truncate the current file when the sink is created. Existing rotated files are not removed.
 
 - **Rotation:** Before a line would take the file past `maxFileBytes`, the current file is renamed to `app.log.1`, older files are shifted up, and the file beyond `retainedFiles` is deleted. With `retainedFiles = 0`, the file is truncated instead.
 - **Flushing:** When the sink is idle, it flushes to the OS every `flushInterval`. `Logging.Flush` also forces a flush.

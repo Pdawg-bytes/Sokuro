@@ -19,6 +19,17 @@ public sealed class FileSink : BufferedSink
         int retainedFiles       = 3,
         TimeSpan? flushInterval = null,
         int capacityBytes       = 1 << 20)
+        : this(path, true, maxFileBytes, retainedFiles, flushInterval, capacityBytes)
+    {
+    }
+
+    public FileSink(
+        string path,
+        bool append,
+        long maxFileBytes       = 16 * 1024 * 1024,
+        int retainedFiles       = 3,
+        TimeSpan? flushInterval = null,
+        int capacityBytes       = 1 << 20)
         : base(capacityBytes, name: "Sokuro.FileSink")
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxFileBytes);
@@ -33,7 +44,7 @@ public sealed class FileSink : BufferedSink
         _flushInterval = flushInterval ?? TimeSpan.FromSeconds(1);
 
         Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-        _stream = Open(FileMode.Append);
+        _stream = Open(append ? FileMode.Append : FileMode.Create);
         try
         {
             _size = _stream.Length;

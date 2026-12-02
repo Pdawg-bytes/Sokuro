@@ -25,7 +25,7 @@ if (!Logging.Shutdown(TimeSpan.FromSeconds(5)))
 
 
 ## Threading models
-Each thread that logs has its own ring buffer to sotre records. Sokuro can attach one automatically, or you can manage its lifetime yourself.
+Each thread that logs has its own ring buffer to store records. Sokuro can attach one automatically, or you can manage its lifetime yourself.
 
 ### Automatic
 In most cases, this is fine. The first enabled log call on a thread does the setup:
